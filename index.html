@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sabrine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #fff0f5;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .question {
+            font-size: 28px;
+            color: #d63384;
+            margin-bottom: 40px;
+            line-height: 1.4;
+            font-weight: bold;
+            padding: 0 15px;
+        }
+        
+        @media (min-width: 768px) {
+            .question {
+                font-size: 32px;
+            }
+        }
+        
+        .buttons {
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        #yesBtn {
+            font-size: 20px;
+            padding: 16px 35px;
+            background-color: #ff4d94;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(255, 77, 148, 0.3);
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+        
+        #noBtn {
+            font-size: 20px;
+            padding: 16px 35px;
+            background-color: #4a6fa5;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(74, 111, 165, 0.3);
+            position: relative;
+            left: 0;
+            transition: left 0.5s ease, opacity 0.5s ease, transform 0.3s ease;
+            min-width: 120px;
+        }
+        
+        @media (min-width: 768px) {
+            #yesBtn, #noBtn {
+                font-size: 24px;
+                padding: 18px 40px;
+            }
+        }
+        
+        .message-container {
+            margin-top: 40px;
+            width: 100%;
+            display: none;
+        }
+        
+        .message {
+            font-size: 30px;
+            color: #ff1493;
+            padding: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            transform: scale(0);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .emojis {
+            font-size: 40px;
+            margin-top: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease 0.3s;
+        }
+        
+        @media (min-width: 768px) {
+            .message {
+                font-size: 36px;
+            }
+            .emojis {
+                font-size: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="question">
+            Are you the most beautiful, amazing person in the world?
+        </div>
+        
+        <div class="buttons">
+            <button id="yesBtn" onclick="showMessage()">YES</button>
+            <button id="noBtn" onclick="moveNo()">NO</button>
+        </div>
+        
+        <div class="message-container" id="messageContainer">
+            <div class="message" id="message">
+                exactlyyy, mkch kima sabrine
+            </div>
+            <div class="emojis" id="emojis">
+                ✨🫶
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let yesSize = 20;
+        let noClicks = 0;
+        let maxClicks = 10;
+        
+        function moveNo() {
+            if (noClicks < maxClicks) {
+                noClicks++;
+                
+                // Make YES button bigger
+                yesSize += 6;
+                document.getElementById("yesBtn").style.fontSize = yesSize + "px";
+                document.getElementById("yesBtn").style.padding = (16 + noClicks*2) + "px " + (35 + noClicks*6) + "px";
+                
+                // Move NO button to the side
+                let moveDistance = Math.min(noClicks * 40, 180);
+                document.getElementById("noBtn").style.left = moveDistance + "px";
+                document.getElementById("noBtn").style.opacity = 1 - (noClicks * 0.1);
+                
+                // Make NO button smaller
+                let noShrink = 20 - (noClicks * 1.5);
+                document.getElementById("noBtn").style.fontSize = Math.max(noShrink, 12) + "px";
+                
+                // If NO is almost off screen, hide it completely
+                if (noClicks >= maxClicks) {
+                    document.getElementById("noBtn").style.display = "none";
+                }
+            }
+        }
+        
+        function showMessage() {
+            const messageContainer = document.getElementById("messageContainer");
+            const message = document.getElementById("message");
+            const emojis = document.getElementById("emojis");
+            
+            // Hide buttons
+            document.getElementById("yesBtn").style.display = "none";
+            document.getElementById("noBtn").style.display = "none";
+            
+            // Show message container
+            messageContainer.style.display = "block";
+            
+            // Animate message with pop effect
+            setTimeout(() => {
+                message.style.transform = "scale(1)";
+                message.style.opacity = "1";
+            }, 100);
+            
+            // Animate emojis
+            setTimeout(() => {
+                emojis.style.opacity = "1";
+                emojis.style.transform = "translateY(0)";
+            }, 600);
+            
+            // Add bounce effect to message
+            setTimeout(() => {
+                message.style.transform = "scale(1.1)";
+                setTimeout(() => {
+                    message.style.transform = "scale(1)";
+                }, 150);
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
